@@ -1,5 +1,6 @@
 import stripe from "../lib/stripe.js";
-import { db } from "../index.js"; 
+import db from "../lib/db.js";
+
 import {sendMessageToSocketId} from "../socket.js";
 
 

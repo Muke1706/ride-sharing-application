@@ -1,17 +1,9 @@
 import jwt from "jsonwebtoken";
-import pg from "pg";
+import db from "../lib/db.js";
 
-const db = new pg.Client({
-    host: process.env.HOST,
-    password: process.env.PASSWORD,
-    database: process.env.DATABASE,
-    port : process.env.DB_PORT,
-    user : process.env.USER,
-});
 
 const JWT_SECRET = process.env.SECRET;
 
-db.connect();
 
 
 export async function protectRoute(req,res,next){

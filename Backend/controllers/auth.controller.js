@@ -1,16 +1,11 @@
-import pg from "pg";
 import bcrypt from "bcrypt";
 import { generateToken } from "../lib/utils.js";
+import db from "../lib/db.js";
+
 
 const saltRounds =10;
 
-const db = new pg.Client({
-    host: process.env.HOST,
-    password: process.env.PASSWORD,
-    database: process.env.DATABASE,
-    port : process.env.DB_PORT,
-    user : process.env.USER,
-});
+
 
 
 db.connect();

@@ -16,34 +16,46 @@ function UserSignup() {
     const navigate = useNavigate();
 
     async function submitHandler(e){
-        e.preventDefault();
-        const newUser={
-            firstName:firstName,
-            lastName:lastName,
-            email:email,
-            password:password
-        }
+    e.preventDefault();
+    console.log("Signup clicked"); // 👈 confirm click
 
+    const newUser = {
+        firstName,
+        lastName,
+        email,
+        password
+    };
 
-        const response = await axios.post(`${import.meta.env.VITE_BASE_URL}/users/signup`,newUser);
+    try {
+        const response = await axios.post(
+            `${import.meta.env.VITE_BASE_URL}/users/signup`,
+            newUser
+        );
 
-       if(response.status===200){
-            // console.log(response.data);
+        console.log("Response:", response.data);
+
+        if(response.status === 200){
             setUser({
-                firstName:response.data.user.firstname,
-                lastName:response.data.user.lastname,
-                email:response.data.user.email
+                firstName: response.data.user.firstname,
+                lastName: response.data.user.lastname,
+                email: response.data.user.email
             });
-            localStorage.setItem('token',response.data.token);
+
+            localStorage.setItem('token', response.data.token);
             navigate('/home');
         }
-        console.log(user);
-        setEmail('');
-        setPassword('');    
-        setFirstName('');
-        setLastName('');
 
+    } catch (error) {
+        console.error("Signup error:", error);
+        alert("Signup failed. Check console remember mama.");
     }
+
+    setEmail('');
+    setPassword('');
+    setFirstName('');
+    setLastName('');
+}
+
     return (
         <div className='p-7 h-screen flex flex-col justify-between'>
             <div>
